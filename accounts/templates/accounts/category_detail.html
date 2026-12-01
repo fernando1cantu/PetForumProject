@@ -78,7 +78,10 @@
                 </h3>
                 <p style="color: var(--muted); line-height: 1.6; margin-bottom: 1.25rem;">{{ post.content|truncatewords:40 }}</p>
                 <div style="font-size: 0.85rem; color: var(--muted); display: flex; justify-content: space-between; border-top: 1px solid rgba(0,0,0,0.06); padding-top: 0.9rem;">
-                  <span>Started by <strong>{{ post.author.username }}</strong></span>
+                  <span>
+                    Started by <strong>{{ post.author.username }}</strong> ·
+                    {{ post.comments.count }} repl{{ post.comments.count|pluralize:"y,ies" }}
+                  </span>
                   <span>{{ post.created_at|date:"M j, Y · g:i a" }}</span>
                 </div>
               </article>
