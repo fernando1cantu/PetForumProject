@@ -9,4 +9,6 @@ urlpatterns = [
     path('community/<slug:slug>/', views.category_detail_view, name='category_detail'),
     path('community/<slug:slug>/new/', views.create_post_view, name='create_post'),
     path('post/<int:pk>/', views.post_detail_view, name='post_detail'),
+    path('post/<int:pk>/edit/', views.edit_post_view, name='edit_post'),
+    path('post/<int:pk>/delete/', views.delete_post_view, name='delete_post'),
 ]

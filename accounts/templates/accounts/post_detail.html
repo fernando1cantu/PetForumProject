@@ -1,119 +1,293 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ post.title }} — PetForum</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ post.title }} - PetForum</title>
+
   <link rel="stylesheet" href="{% static 'accounts/styles.css' %}">
+
+  <style>
+    .post-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .post-box {
+      background: white;
+      border: 1px solid #e5e5dc;
+      border-radius: 12px;
+      padding: 35px;
+      margin-bottom: 35px;
+    }
+
+    .post-title {
+      color: #193e36;
+      font-size: 36px;
+      margin: 15px 0;
+    }
+
+    .post-meta {
+      color: #74796e;
+      font-size: 14px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #e5e5dc;
+    }
+
+    .post-content {
+      font-size: 16px;
+      line-height: 1.8;
+      margin-top: 25px;
+      white-space: pre-line;
+    }
+
+    .post-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .delete-button {
+      color: #a33a32;
+      border-color: #a33a32;
+    }
+
+    .reply-card {
+      background: white;
+      border: 1px solid #e5e5dc;
+      border-radius: 10px;
+      padding: 25px;
+      margin-bottom: 15px;
+    }
+
+    .reply-content {
+      line-height: 1.7;
+      white-space: pre-line;
+    }
+
+    .reply-author {
+      color: #74796e;
+      font-size: 13px;
+      margin-top: 15px;
+    }
+
+    .reply-form-box {
+      background: #f6f4ed;
+      border: 1px solid #e5e5dc;
+      border-radius: 12px;
+      padding: 30px;
+      margin-top: 35px;
+    }
+
+    .reply-form-box textarea {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #dce2d9;
+      border-radius: 6px;
+      font: inherit;
+      box-sizing: border-box;
+      resize: vertical;
+      margin-bottom: 15px;
+    }
+
+    .notice {
+      background: #eaf2e9;
+      color: #193e36;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 650px) {
+      .post-box {
+        padding: 22px;
+      }
+
+      .post-title {
+        font-size: 28px;
+      }
+    }
+  </style>
 </head>
+
 <body>
+
+  <!-- Navigation -->
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="{% url 'home' %}" aria-label="PetForum homepage">
-        <span class="brand-symbol" aria-hidden="true">
-          <svg viewBox="0 0 44 44" fill="none"><path d="M16.2 17.4c-2-2.3-5.4-2-6.8.3-1.5 2.5.5 5.4 3.5 5.5 2.4.1 4.9-3.1 3.3-5.8ZM24.3 13.6c-.3-3.3-2.8-5.5-5.3-4.7-2.8.9-3.4 4.6-1.4 6.6 2.1 2.2 6.9 1.6 6.7-1.9ZM29.6 16.1c2-2.4 5.5-2.1 6.8.5 1.1 2.1-.3 4.9-2.8 5.4-3.3.6-5.8-3.3-4-5.9ZM24.4 23.6c-3.3-3.6-7.8-1.4-9.2 2.3-1 2.6.5 5.2 3.2 5.5 2.5.3 4.4-1.4 6.6-1.4 2.1 0 3.8 1.7 6.2 1.4 2.9-.4 4.2-3.1 2.9-5.6-1.9-3.6-6.9-5.8-9.7-2.2Z" fill="currentColor"/></svg>
-        </span>
-        <span>petforum<span class="brand-period">.</span></span>
+
+      <a class="brand" href="{% url 'home' %}">
+        <img src="{% static 'accounts/images/petforum-logo.png' %}" alt="PetForum" style="width: 180px; height: auto;">
       </a>
+
       <nav class="desktop-nav">
         <a class="nav-link" href="{% url 'home' %}">Home</a>
-        <a class="nav-link is-current" href="{% url 'category_detail' post.category.slug %}">{{ post.category.name }}</a>
+
+        <a class="nav-link" href="{% url 'category_detail' post.category.slug %}">
+          {{ post.category.name }}
+        </a>
       </nav>
+
       <div class="header-actions">
+
         {% if user.is_authenticated %}
-          <span class="header-welcome">Hi, {{ user.username }}</span>
-          <form method="post" action="{% url 'logout' %}" class="inline-form">
-            {% csrf_token %}
-            <button class="button button-outline button-small" type="submit">Log out</button>
-          </form>
+
+        <span class="header-welcome">Hi, {{ user.username }}</span>
+
+        <form method="POST" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button type="submit" class="button button-outline button-small">
+            Log out
+          </button>
+        </form>
+
         {% else %}
-          <a class="header-login" href="{% url 'login' %}">Log in</a>
-          <a class="button button-primary button-small" href="{% url 'register' %}">Join the community <span aria-hidden="true">↗</span></a>
+
+        <a href="{% url 'login' %}">Log in</a>
+
+        <a href="{% url 'register' %}" class="button button-primary button-small">
+          Join the community
+        </a>
+
         {% endif %}
+
       </div>
+
     </div>
   </header>
 
-  <main id="main" class="shell section-pad">
-    {% if messages %}
-      <div style="margin-bottom: 1.5rem;">
-        {% for message in messages %}
-          <div style="padding: 1rem 1.25rem; border-radius: 10px; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; font-weight: 500;">
-            {{ message }}
-          </div>
-        {% endfor %}
-      </div>
-    {% endif %}
+  <main class="shell section-pad">
 
-    <a href="{% url 'category_detail' post.category.slug %}" class="text-link" style="display: inline-block; margin-bottom: 1.5rem; font-size: 0.9rem;">
-      ← Back to {{ post.category.name }}
-    </a>
+    <div class="post-container">
 
-    <!-- Full Post -->
-    <article style="background: #ffffff; padding: 2rem; border-radius: 16px; border: 1px solid rgba(0,0,0,0.08); margin-bottom: 2.5rem;">
-      <div class="eyebrow eyebrow-green" style="margin-bottom: 0.5rem;">
-        <span class="eyebrow-line"></span> {{ post.category.name|upper }}
-      </div>
-      <h1 class="section-title" style="font-size: 2rem; margin-bottom: 0.75rem;">{{ post.title }}</h1>
-      <div style="font-size: 0.85rem; color: var(--muted); margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(0,0,0,0.06);">
-        Posted by <strong>{{ post.author.username }}</strong> · {{ post.created_at|date:"M j, Y · g:i a" }}
-      </div>
-      <p style="line-height: 1.7; white-space: pre-line;">{{ post.content }}</p>
-    </article>
+      <!-- Messages -->
+      {% for message in messages %}
+      <div class="notice">{{ message }}</div>
+      {% endfor %}
 
-    <!-- Comments Section -->
-    <section style="max-width: 780px;">
-      <h2 style="font-size: 1.35rem; margin-bottom: 1.25rem;">
-        Replies ({{ comments.count }})
-      </h2>
+      <!-- Back Button -->
+      <a href="{% url 'category_detail' post.category.slug %}" class="text-link">
+        ← Back to {{ post.category.name }}
+      </a>
 
-      {% if comments %}
-        <div style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem;">
-          {% for comment in comments %}
-            <div style="background: #ffffff; padding: 1.25rem 1.5rem; border-radius: 12px; border: 1px solid rgba(0,0,0,0.08);">
-              <p style="line-height: 1.6; margin-bottom: 0.6rem; white-space: pre-line;">{{ comment.content }}</p>
-              <div style="font-size: 0.8rem; color: var(--muted);">
-                <strong>{{ comment.author.username }}</strong> · {{ comment.created_at|date:"M j, Y · g:i a" }}
-              </div>
-            </div>
-          {% endfor %}
+      <!-- Main Discussion -->
+      <article class="post-box" style="margin-top: 30px;">
+
+        <div class="eyebrow">
+          {{ post.category.name }}
         </div>
-      {% else %}
-        <p style="color: var(--muted); margin-bottom: 2rem;">No replies yet. Be the first to join the conversation.</p>
-      {% endif %}
 
-      <!-- Add Reply Form -->
-      <div style="background: #ffffff; padding: 1.75rem; border-radius: 16px; border: 1px solid rgba(0,0,0,0.08);">
-        <h3 style="font-size: 1.1rem; margin-bottom: 0.75rem;">Add a Reply</h3>
-        {% if user.is_authenticated %}
-          <form method="post">
-            {% csrf_token %}
-            <div style="margin-bottom: 1rem;">
-              <textarea name="content" rows="4" required placeholder="Share your thoughts or advice..." style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid #cbd5e1; font-family: inherit; resize: vertical;"></textarea>
-            </div>
-            <button type="submit" class="button button-primary">Post Reply ↗</button>
-          </form>
-        {% else %}
-          <p style="color: var(--muted); margin-bottom: 1rem;">Log in to post a reply to this discussion.</p>
-          <a href="{% url 'login' %}" class="button button-primary">Log in</a>
+        <h1 class="post-title">
+          {{ post.title }}
+        </h1>
+
+        <div class="post-meta">
+          Posted by
+          <strong>{{ post.author.username }}</strong>
+          ·
+          {{ post.created_at }}
+        </div>
+
+        <div class="post-content">
+          {{ post.content }}
+        </div>
+
+        <!-- Edit and Delete -->
+        {% if user == post.author %}
+
+        <div class="post-actions">
+
+          <a href="{% url 'edit_post' post.pk %}" class="button button-outline">
+            Edit Post
+          </a>
+
+          <a href="{% url 'delete_post' post.pk %}" class="button button-outline delete-button">
+            Delete Post
+          </a>
+
+        </div>
+
         {% endif %}
-      </div>
-    </section>
+
+      </article>
+
+      <!-- Replies -->
+      <section>
+
+        <h2>
+          Replies ({{ comments.count }})
+        </h2>
+
+        {% for comment in comments %}
+
+        <div class="reply-card">
+
+          <div class="reply-content">
+            {{ comment.content }}
+          </div>
+
+          <div class="reply-author">
+            <strong>{{ comment.author.username }}</strong>
+            ·
+            {{ comment.created_at }}
+          </div>
+
+        </div>
+
+        {% empty %}
+
+        <p style="color: #74796e;">
+          No replies yet. Be the first to join the conversation!
+        </p>
+
+        {% endfor %}
+
+        <!-- Add Reply -->
+        <div class="reply-form-box">
+
+          <h3>Add a Reply</h3>
+
+          {% if user.is_authenticated %}
+
+          <form method="POST">
+            {% csrf_token %}
+
+            <textarea name="content" rows="5" placeholder="Share your thoughts or advice..." required></textarea>
+
+            <button type="submit" class="button button-primary">
+              Post Reply ↗
+            </button>
+          </form>
+
+          {% else %}
+
+          <p>Log in to reply to this discussion.</p>
+
+          <a href="{% url 'login' %}" class="button button-primary">
+            Log in
+          </a>
+
+          {% endif %}
+
+        </div>
+
+      </section>
+
+    </div>
+
   </main>
 
   <footer class="site-footer">
     <div class="shell footer-row">
-      <a class="brand brand-footer" href="{% url 'home' %}">
-        <span class="brand-symbol small-symbol" aria-hidden="true">✳</span>
-        <span>petforum<span class="brand-period">.</span></span>
-      </a>
+      <span>PetForum</span>
       <span>Good company for great companions.</span>
-      <span>© 2026 PetForum · A student project</span>
+      <span>© 2026 PetForum</span>
     </div>
   </footer>
+
 </body>
+
 </html>

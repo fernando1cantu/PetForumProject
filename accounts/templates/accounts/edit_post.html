@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Post - PetForum</title>
+    <link rel="stylesheet" href="{% static 'accounts/styles.css' %}">
+</head>
+<body>
+
+    <main class="shell section-pad">
+        <a href="{% url 'post_detail' post.pk %}" class="text-link">
+            ← Back to Discussion
+        </a>
+
+        <h1 class="section-title">Edit Your Post</h1>
+
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+
+        <form method="POST" class="premium-form"
+              style="max-width: 650px; margin-top: 30px;">
+            {% csrf_token %}
+
+            <div class="form-field">
+                <label for="title">Post Title</label>
+                <input type="text" id="title" name="title"
+                       value="{{ post.title }}" maxlength="200" required>
+            </div>
+
+            <div class="form-field">
+                <label for="content">Post Content</label>
+                <textarea id="content" name="content"
+                          rows="8" required>{{ post.content }}</textarea>
+            </div>
+
+            <button type="submit" class="button button-primary">
+                Save Changes
+            </button>
+        </form>
+    </main>
+
+</body>
+</html>

@@ -1,149 +1,303 @@
 {% load static %}
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Find your people in a thoughtful online community for every kind of pet owner.">
-  <title>PetForum — Good company for great companions</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{% static 'accounts/styles.css' %}">
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a class="brand" href="{% url 'home' %}" aria-label="PetForum homepage">
-        <span class="brand-symbol" aria-hidden="true">
-          <svg viewBox="0 0 44 44" fill="none"><path d="M16.2 17.4c-2-2.3-5.4-2-6.8.3-1.5 2.5.5 5.4 3.5 5.5 2.4.1 4.9-3.1 3.3-5.8ZM24.3 13.6c-.3-3.3-2.8-5.5-5.3-4.7-2.8.9-3.4 4.6-1.4 6.6 2.1 2.2 6.9 1.6 6.7-1.9ZM29.6 16.1c2-2.4 5.5-2.1 6.8.5 1.1 2.1-.3 4.9-2.8 5.4-3.3.6-5.8-3.3-4-5.9ZM24.4 23.6c-3.3-3.6-7.8-1.4-9.2 2.3-1 2.6.5 5.2 3.2 5.5 2.5.3 4.4-1.4 6.6-1.4 2.1 0 3.8 1.7 6.2 1.4 2.9-.4 4.2-3.1 2.9-5.6-1.9-3.6-6.9-5.8-9.7-2.2Z" fill="currentColor"/></svg>
-        </span>
-        <span>petforum<span class="brand-period">.</span></span>
-      </a>
-      <nav class="desktop-nav" aria-label="Main navigation">
-        <a class="nav-link is-current" href="{% url 'home' %}">Home</a>
-        <a class="nav-link" href="#communities">Communities</a>
-        <a class="nav-link" href="#how-it-works">Our story</a>
-      </nav>
-      <div class="header-actions">
-        {% if user.is_authenticated %}
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Find your people in a thoughtful online community for every kind of pet owner."
+    />
+    <title>PetForum — Good company for great companions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{% static 'accounts/styles.css' %}" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="{% url 'home' %}" aria-label="PetForum homepage">
+          <img
+            src="{% static 'accounts/images/petforum-logo.png' %}"
+            alt="PetForum"
+            style="width: 180px; height: auto; display: block"
+          />
+        </a>
+
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <a class="nav-link is-current" href="{% url 'home' %}">Home</a>
+          <a class="nav-link" href="#communities">Communities</a>
+          <a class="nav-link" href="#how-it-works">Our story</a>
+        </nav>
+        <div class="header-actions">
+          {% if user.is_authenticated %}
           <span class="header-welcome">Hi, {{ user.username }}</span>
           <form method="post" action="{% url 'logout' %}" class="inline-form">
             {% csrf_token %}
-            <button class="button button-outline button-small" type="submit">Log out</button>
+            <button class="button button-outline button-small" type="submit">
+              Log out
+            </button>
           </form>
-        {% else %}
-          <a class="header-login" href="{% url 'login' %}">Log in</a>
-          <a class="button button-primary button-small" href="{% url 'register' %}">Join the community <span aria-hidden="true">↗</span></a>
-        {% endif %}
-      </div>
-      <details class="mobile-nav">
-        <summary aria-label="Open navigation menu"><span></span><span></span><span></span></summary>
-        <div class="mobile-panel">
-          <a href="{% url 'home' %}">Home</a>
-          <a href="#communities">Communities</a>
-          <a href="#how-it-works">Our story</a>
-          {% if user.is_authenticated %}
-            <span class="mobile-account">Signed in as {{ user.username }}</span>
-            <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Log out</button></form>
           {% else %}
-            <a href="{% url 'login' %}">Log in</a>
-            <a href="{% url 'register' %}">Create account</a>
+          <a class="header-login" href="{% url 'login' %}">Log in</a>
+          <a
+            class="button button-primary button-small"
+            href="{% url 'register' %}"
+            >Join the community <span aria-hidden="true">↗</span></a
+          >
           {% endif %}
         </div>
-      </details>
-    </div>
-  </header>
-
-  <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="shell hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-line"></span> FOR THE LOVE OF ALL CREATURES</div>
-          <h1 id="hero-title">Life is better<br>with <em>good</em><br><em>company.</em></h1>
-          <p class="hero-description">The little moments mean everything. Find your people, share what you know, and celebrate the companions who make life extraordinary.</p>
-          <div class="hero-buttons">
-            <a class="button button-primary button-large" href="#communities">Explore communities <span class="arrow-icon" aria-hidden="true">↗</span></a>
-            {% if not user.is_authenticated %}
-              <a class="text-link" href="{% url 'register' %}">Create an account <span aria-hidden="true">→</span></a>
+        <details class="mobile-nav">
+          <summary aria-label="Open navigation menu">
+            <span></span><span></span><span></span>
+          </summary>
+          <div class="mobile-panel">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="#communities">Communities</a>
+            <a href="#how-it-works">Our story</a>
+            {% if user.is_authenticated %}
+            <span class="mobile-account">Signed in as {{ user.username }}</span>
+            <form method="post" action="{% url 'logout' %}">
+              {% csrf_token %}<button type="submit">Log out</button>
+            </form>
+            {% else %}
+            <a href="{% url 'login' %}">Log in</a>
+            <a href="{% url 'register' %}">Create account</a>
             {% endif %}
           </div>
-          <div class="hero-footnote"><span class="footnote-marker" aria-hidden="true">✳</span> For curious minds and devoted pet parents.</div>
-        </div>
-        <div class="hero-visual">
-          <div class="hero-image-wrap">
-            <img class="hero-dog-image" src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Golden retriever in a warm, natural portrait" fetchpriority="high">
-          </div>
-          <div class="hero-image-label"><span class="mini-asterisk">✳</span> EVERY COMPANION HAS A STORY</div>
-          <div class="floating-card">
-            <div class="floating-cat-photo"><img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&amp;fit=crop&amp;w=250&amp;q=80" alt="A cat portrait"></div>
-            <div><span class="floating-kicker">Your kind of people</span><strong>Find your circle.</strong><span class="floating-small">One pet at a time.</span></div>
-            <span class="floating-star" aria-hidden="true">✦</span>
-          </div>
-          <div class="hero-vertical-label" aria-hidden="true">THE PET PEOPLE CLUB — EST. 2026</div>
-        </div>
+        </details>
       </div>
-      <div class="hero-bottom-line shell"><span>01 / WELCOME</span><span class="hero-scroll">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></span></div>
-    </section>
+    </header>
 
-    <section class="promise-strip" aria-label="PetForum values">
-      <div class="shell promise-inner">
-        <span>THEY MAKE OUR LIVES RICHER.</span><span class="promise-star" aria-hidden="true">✳</span>
-        <span>WE MAKE THE CONVERSATION BETTER.</span><span class="promise-star" aria-hidden="true">✳</span>
-        <span>ALL PAWS WELCOME.</span>
-      </div>
-    </section>
-
-    <section class="communities-section section-pad" id="communities" aria-labelledby="communities-title">
-      <div class="shell">
-        <div class="section-top">
-          <div><div class="eyebrow eyebrow-green"><span class="eyebrow-line"></span> FIND YOUR PEOPLE</div>
-            <h2 id="communities-title" class="section-title">A community for<br><em>every companion.</em></h2></div>
-          <div class="section-intro"><p>From playful pups to fascinating reptiles, there's room here for every kind of love.</p><span class="section-note">Explore six dedicated spaces ↓</span></div>
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="shell hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow">
+              <span class="eyebrow-line"></span> FOR THE LOVE OF ALL CREATURES
+            </div>
+            <h1 id="hero-title">
+              Life is better<br />with <em>good</em><br /><em>company.</em>
+            </h1>
+            <p class="hero-description">
+              The little moments mean everything. Find your people, share what
+              you know, and celebrate the companions who make life
+              extraordinary.
+            </p>
+            <div class="hero-buttons">
+              <a class="button button-primary button-large" href="#communities"
+                >Explore communities
+                <span class="arrow-icon" aria-hidden="true">↗</span></a
+              >
+              {% if not user.is_authenticated %}
+              <a class="text-link" href="{% url 'register' %}"
+                >Create an account <span aria-hidden="true">→</span></a
+              >
+              {% endif %}
+            </div>
+            <div class="hero-footnote">
+              <span class="footnote-marker" aria-hidden="true">✳</span> For
+              curious minds and devoted pet parents.
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-image-wrap">
+              <img
+                class="hero-dog-image"
+                src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+                alt="Golden retriever in a warm, natural portrait"
+                fetchpriority="high"
+              />
+            </div>
+            <div class="hero-image-label">
+              <span class="mini-asterisk">✳</span> EVERY COMPANION HAS A STORY
+            </div>
+            <div class="floating-card">
+              <div class="floating-cat-photo">
+                <img
+                  src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&amp;fit=crop&amp;w=250&amp;q=80"
+                  alt="A cat portrait"
+                />
+              </div>
+              <div>
+                <span class="floating-kicker">Your kind of people</span
+                ><strong>Find your circle.</strong
+                ><span class="floating-small">One pet at a time.</span>
+              </div>
+              <span class="floating-star" aria-hidden="true">✦</span>
+            </div>
+            <div class="hero-vertical-label" aria-hidden="true">
+              THE PET PEOPLE CLUB — EST. 2026
+            </div>
+          </div>
         </div>
-        
-        <div class="community-grid">
-          {% for cat in categories %}
-            <a class="community-card community-card-{{ cat.css_modifier }}" href="{% url 'category_detail' cat.slug %}">
+        <div class="hero-bottom-line shell">
+          <span>01 / WELCOME</span
+          ><span class="hero-scroll"
+            >SCROLL TO EXPLORE <span aria-hidden="true">↓</span></span
+          >
+        </div>
+      </section>
+
+      <section class="promise-strip" aria-label="PetForum values">
+        <div class="shell promise-inner">
+          <span>THEY MAKE OUR LIVES RICHER.</span
+          ><span class="promise-star" aria-hidden="true">✳</span>
+          <span>WE MAKE THE CONVERSATION BETTER.</span
+          ><span class="promise-star" aria-hidden="true">✳</span>
+          <span>ALL PAWS WELCOME.</span>
+        </div>
+      </section>
+
+      <section
+        class="communities-section section-pad"
+        id="communities"
+        aria-labelledby="communities-title"
+      >
+        <div class="shell">
+          <div class="section-top">
+            <div>
+              <div class="eyebrow eyebrow-green">
+                <span class="eyebrow-line"></span> FIND YOUR PEOPLE
+              </div>
+              <h2 id="communities-title" class="section-title">
+                A community for<br /><em>every companion.</em>
+              </h2>
+            </div>
+            <div class="section-intro">
+              <p>
+                From playful pups to fascinating reptiles, there's room here for
+                every kind of love.
+              </p>
+              <span class="section-note">Explore six dedicated spaces ↓</span>
+            </div>
+          </div>
+
+          <div class="community-grid">
+            {% for cat in categories %}
+            <a
+              class="community-card community-card-{{ cat.css_modifier }}"
+              href="{% url 'category_detail' cat.slug %}"
+            >
               <div class="community-photo">
                 {% if cat.image_url %}
-                  <img src="{{ cat.image_url }}" alt="{{ cat.name }} community" loading="lazy">
+                <img
+                  src="{{ cat.image_url }}"
+                  alt="{{ cat.name }} community"
+                  loading="lazy"
+                />
                 {% endif %}
               </div>
               <div class="community-bottom">
                 <span class="community-num">{{ cat.number }} / COMMUNITY</span>
                 <h3>{{ cat.name }} <span aria-hidden="true">↗</span></h3>
                 <p>{{ cat.tagline }}</p>
-                <span class="status-pill">{{ cat.posts.count }} discussion{{ cat.posts.count|pluralize }}</span>
+
+                <span class="status-pill">
+                  {{ cat.posts.count }}
+                  {% if cat.posts.count == 1 %}discussion{% else %}discussions{% endif %}
+                </span>
+
+                
               </div>
             </a>
-          {% empty %}
-            <p style="color: var(--muted); grid-column: 1 / -1;">No communities found. Add some categories in the Django admin panel!</p>
-          {% endfor %}
+            {% empty %}
+            <p style="color: var(--muted); grid-column: 1 / -1">
+              No communities found. Add some categories in the Django admin
+              panel!
+            </p>
+            {% endfor %}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="how-section section-pad" id="how-it-works" aria-labelledby="how-title">
-      <div class="shell how-grid">
-        <div class="how-side"><div class="eyebrow"><span class="eyebrow-line"></span> MORE THAN A FORUM</div><h2 id="how-title" class="section-title">Small talks.<br><em>Big bonds.</em></h2><p>A thoughtfully designed place for all the questions, stories and tiny milestones that come with caring for an animal.</p><div class="large-paw" aria-hidden="true">✳</div></div>
-        <div class="how-steps">
-          <div class="how-step"><span class="step-num">01</span><div><h3>Find your kind of people.</h3><p>Choose the pet community that feels most like home.</p></div><span class="step-arrow" aria-hidden="true">↗</span></div>
-          <div class="how-step"><span class="step-num">02</span><div><h3>Ask, share, and discover.</h3><p>Exchange tips, share the little wins, and learn together.</p></div><span class="step-arrow" aria-hidden="true">↗</span></div>
-          <div class="how-step"><span class="step-num">03</span><div><h3>Make the connection last.</h3><p>Build relationships around the animals you adore.</p></div><span class="step-arrow" aria-hidden="true">↗</span></div>
+      <section
+        class="how-section section-pad"
+        id="how-it-works"
+        aria-labelledby="how-title"
+      >
+        <div class="shell how-grid">
+          <div class="how-side">
+            <div class="eyebrow">
+              <span class="eyebrow-line"></span> MORE THAN A FORUM
+            </div>
+            <h2 id="how-title" class="section-title">
+              Small talks.<br /><em>Big bonds.</em>
+            </h2>
+            <p>
+              A thoughtfully designed place for all the questions, stories and
+              tiny milestones that come with caring for an animal.
+            </p>
+            <div class="large-paw" aria-hidden="true">✳</div>
+          </div>
+          <div class="how-steps">
+            <div class="how-step">
+              <span class="step-num">01</span>
+              <div>
+                <h3>Find your kind of people.</h3>
+                <p>Choose the pet community that feels most like home.</p>
+              </div>
+              <span class="step-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="how-step">
+              <span class="step-num">02</span>
+              <div>
+                <h3>Ask, share, and discover.</h3>
+                <p>Exchange tips, share the little wins, and learn together.</p>
+              </div>
+              <span class="step-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="how-step">
+              <span class="step-num">03</span>
+              <div>
+                <h3>Make the connection last.</h3>
+                <p>Build relationships around the animals you adore.</p>
+              </div>
+              <span class="step-arrow" aria-hidden="true">↗</span>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="join-cta" aria-labelledby="join-title">
-      <div class="shell join-inner"><span class="cta-kicker">A LITTLE MORE JOY, EVERY DAY</span><h2 id="join-title">There's always room<br>for <em>one more.</em></h2><p>Come for the pets. Stay for the people who get it.</p>
-        {% if user.is_authenticated %}<a class="button button-cream button-large" href="#communities">Explore the communities <span aria-hidden="true">↗</span></a>
-        {% else %}<a class="button button-cream button-large" href="{% url 'register' %}">Join PetForum <span aria-hidden="true">↗</span></a>{% endif %}
-        <span class="join-decoration join-deco-left" aria-hidden="true">✳</span><span class="join-decoration join-deco-right" aria-hidden="true">✳</span>
+      <section class="join-cta" aria-labelledby="join-title">
+        <div class="shell join-inner">
+          <span class="cta-kicker">A LITTLE MORE JOY, EVERY DAY</span>
+          <h2 id="join-title">
+            There's always room<br />for <em>one more.</em>
+          </h2>
+          <p>Come for the pets. Stay for the people who get it.</p>
+          {% if user.is_authenticated %}<a
+            class="button button-cream button-large"
+            href="#communities"
+            >Explore the communities <span aria-hidden="true">↗</span></a
+          >
+          {% else %}<a
+            class="button button-cream button-large"
+            href="{% url 'register' %}"
+            >Join PetForum <span aria-hidden="true">↗</span></a
+          >{% endif %}
+          <span class="join-decoration join-deco-left" aria-hidden="true"
+            >✳</span
+          ><span class="join-decoration join-deco-right" aria-hidden="true"
+            >✳</span
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="shell footer-row">
+        <a class="brand brand-footer" href="{% url 'home' %}"
+          ><span class="brand-symbol small-symbol" aria-hidden="true">✳</span
+          ><span>petforum<span class="brand-period">.</span></span></a
+        ><span>Good company for great companions.</span
+        ><span>© 2026 PetForum · A student project</span>
       </div>
-    </section>
-  </main>
-  <footer class="site-footer"><div class="shell footer-row"><a class="brand brand-footer" href="{% url 'home' %}"><span class="brand-symbol small-symbol" aria-hidden="true">✳</span><span>petforum<span class="brand-period">.</span></span></a><span>Good company for great companions.</span><span>© 2026 PetForum · A student project</span></div></footer>
-</body>
+    </footer>
+  </body>
 </html>

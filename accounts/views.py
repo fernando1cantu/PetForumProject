@@ -27,7 +27,7 @@ def create_post_view(request, slug):
             Post.objects.create(category=category, title=title, content=content, author=request.user)
             messages.success(request, 'Your post has been created!')
             return redirect('category_detail', slug=category.slug)
-    return render(request, 'accounts/create_post.html', {'category': category})
+    return redirect('category_detail', slug=category.slug)
 
 
 def post_detail_view(request, pk):
@@ -88,3 +88,41 @@ def logout_view(request):
         return redirect('home')
 
     return redirect('home')
+
+
+@login_required(login_url='login')
+def edit_post_view(request, pk):
+    post = get_object_or_404(Post, pk=pk, author=request.user)
+
+    if request.method == 'POST':
+        title = request.POST.get('title', '').strip()
+        content = request.POST.get('content', '').strip()
+
+        if title and content:
+            post.title = title
+            post.content = content
+            post.save()
+
+            messages.success(request, 'Post updated successfully!')
+            return redirect('post_detail', pk=post.pk)
+
+        messages.error(request, 'Please fill out both fields.')
+
+    return render(request, 'accounts/edit_post.html', {'post': post})
+
+@login_required(login_url='login')
+def delete_post_view(request, pk):
+    post = get_object_or_404(
+        Post,
+        pk=pk,
+        author=request.user
+    )
+
+    if request.method == 'POST':
+        category_slug = post.category.slug
+        post.delete()
+
+        messages.success(request, 'Post deleted successfully!')
+        return redirect('category_detail', slug=category_slug)
+
+    return render(request, 'accounts/delete_post.html', {'post': post})
