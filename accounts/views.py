@@ -126,3 +126,25 @@ def delete_post_view(request, pk):
         return redirect('category_detail', slug=category_slug)
 
     return render(request, 'accounts/delete_post.html', {'post': post})
+
+
+@login_required(login_url='login')
+def toggle_post_like_view(request, pk):
+    post = get_object_or_404(Post, pk=pk)
+    if request.method == 'POST':
+        if request.user in post.likes.all():
+            post.likes.remove(request.user)
+        else:
+            post.likes.add(request.user)
+    return redirect('post_detail', pk=post.pk)
+
+
+@login_required(login_url='login')
+def toggle_comment_like_view(request, pk):
+    comment = get_object_or_404(Comment, pk=pk)
+    if request.method == 'POST':
+        if request.user in comment.likes.all():
+            comment.likes.remove(request.user)
+        else:
+            comment.likes.add(request.user)
+    return redirect('post_detail', pk=comment.post.pk)
