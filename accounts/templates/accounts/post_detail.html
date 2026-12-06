@@ -30,6 +30,10 @@
     }
 
     .post-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
       color: #74796e;
       font-size: 14px;
       padding-bottom: 20px;
@@ -54,6 +58,11 @@
     .inline-form {
       display: inline;
       margin: 0;
+    }
+
+    .follow-btn {
+      padding: 4px 10px;
+      font-size: 12px;
     }
 
     .delete-button {
@@ -84,6 +93,10 @@
     }
 
     .reply-author {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
       color: #74796e;
       font-size: 13px;
     }
@@ -199,10 +212,21 @@
         </h1>
 
         <div class="post-meta">
-          Posted by
-          <strong>{{ post.author.username }}</strong>
-          ·
-          {{ post.created_at }}
+          <span>
+            Posted by <strong>{{ post.author.username }}</strong>
+          </span>
+
+          {% if user.is_authenticated and user != post.author %}
+          <form method="POST" action="{% url 'toggle_follow' post.author.username %}" class="inline-form">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{% url 'post_detail' post.pk %}">
+            <button type="submit" class="button button-outline follow-btn">
+              {% if post.author.id in following_ids %}Following ✓{% else %}+ Follow{% endif %}
+            </button>
+          </form>
+          {% endif %}
+
+          <span>· {{ post.created_at }}</span>
         </div>
 
         <div class="post-content">
@@ -250,9 +274,19 @@
 
           <div class="reply-footer">
             <div class="reply-author">
-              <strong>{{ comment.author.username }}</strong>
-              ·
-              {{ comment.created_at }}
+              <span><strong>{{ comment.author.username }}</strong></span>
+
+              {% if user.is_authenticated and user != comment.author %}
+              <form method="POST" action="{% url 'toggle_follow' comment.author.username %}" class="inline-form">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{% url 'post_detail' post.pk %}">
+                <button type="submit" class="button button-outline follow-btn">
+                  {% if comment.author.id in following_ids %}Following ✓{% else %}+ Follow{% endif %}
+                </button>
+              </form>
+              {% endif %}
+
+              <span>· {{ comment.created_at }}</span>
             </div>
 
             <form method="POST" action="{% url 'toggle_comment_like' comment.pk %}" class="inline-form">

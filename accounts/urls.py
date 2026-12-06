@@ -13,4 +13,5 @@ urlpatterns = [
     path('post/<int:pk>/delete/', views.delete_post_view, name='delete_post'),
     path('post/<int:pk>/like/', views.toggle_post_like_view, name='toggle_post_like'),
     path('comment/<int:pk>/like/', views.toggle_comment_like_view, name='toggle_comment_like'),
+    path('user/<str:username>/follow/', views.toggle_follow_view, name='toggle_follow'),
 ]

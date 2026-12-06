@@ -16,6 +16,73 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="{% static 'accounts/styles.css' %}" />
+    <style>
+      .communities-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 290px;
+        gap: 28px;
+        align-items: start;
+      }
+
+      .following-sidebar {
+        background: white;
+        border: 1px solid #e5e5dc;
+        border-radius: 12px;
+        padding: 22px;
+      }
+
+      .following-sidebar h3 {
+        color: #193e36;
+        margin: 0 0 14px;
+        font-size: 18px;
+      }
+
+      .following-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 0;
+        border-top: 1px solid #e5e5dc;
+      }
+
+      .following-row:first-of-type {
+        border-top: none;
+        padding-top: 4px;
+      }
+
+      .following-info {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 0;
+      }
+
+      .following-latest {
+        font-size: 12px;
+        color: #193e36;
+        text-decoration: none;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .following-latest:hover {
+        text-decoration: underline;
+      }
+
+      .following-empty {
+        color: #74796e;
+        font-size: 14px;
+        margin: 0;
+      }
+
+      @media (max-width: 900px) {
+        .communities-layout {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
   </head>
 
   <body>
@@ -179,40 +246,78 @@
             </div>
           </div>
 
-          <div class="community-grid">
-            {% for cat in categories %}
-            <a
-              class="community-card community-card-{{ cat.css_modifier }}"
-              href="{% url 'category_detail' cat.slug %}"
-            >
-              <div class="community-photo">
-                {% if cat.image_url %}
-                <img
-                  src="{{ cat.image_url }}"
-                  alt="{{ cat.name }} community"
-                  loading="lazy"
-                />
-                {% endif %}
-              </div>
-              <div class="community-bottom">
-                <span class="community-num">{{ cat.number }} / COMMUNITY</span>
-                <h3>{{ cat.name }} <span aria-hidden="true">↗</span></h3>
-                <p>{{ cat.tagline }}</p>
+          <div class="communities-layout">
+            <div class="community-grid">
+              {% for cat in categories %}
+              <a
+                class="community-card community-card-{{ cat.css_modifier }}"
+                href="{% url 'category_detail' cat.slug %}"
+              >
+                <div class="community-photo">
+                  {% if cat.image_url %}
+                  <img
+                    src="{{ cat.image_url }}"
+                    alt="{{ cat.name }} community"
+                    loading="lazy"
+                  />
+                  {% endif %}
+                </div>
+                <div class="community-bottom">
+                  <span class="community-num">{{ cat.number }} / COMMUNITY</span>
+                  <h3>{{ cat.name }} <span aria-hidden="true">↗</span></h3>
+                  <p>{{ cat.tagline }}</p>
 
-                <span class="status-pill">
-                  {{ cat.posts.count }}
-                  {% if cat.posts.count == 1 %}discussion{% else %}discussions{% endif %}
-                </span>
+                  <span class="status-pill">
+                    {{ cat.posts.count }}
+                    {% if cat.posts.count == 1 %}discussion{% else %}discussions{% endif %}
+                  </span>
+                </div>
+              </a>
+              {% empty %}
+              <p style="color: var(--muted); grid-column: 1 / -1">
+                No communities found. Add some categories in the Django admin
+                panel!
+              </p>
+              {% endfor %}
+            </div>
 
-                
-              </div>
-            </a>
-            {% empty %}
-            <p style="color: var(--muted); grid-column: 1 / -1">
-              No communities found. Add some categories in the Django admin
-              panel!
-            </p>
-            {% endfor %}
+            <aside class="following-sidebar" aria-label="People you follow">
+              <h3>Following ({{ following_users|length }})</h3>
+
+              {% if user.is_authenticated %}
+                {% for followed_user in following_users %}
+                <div class="following-row">
+                  <div class="following-info">
+                    <span><strong>{{ followed_user.username }}</strong></span>
+                    {% if followed_user.latest_post %}
+                    <a href="{% url 'post_detail' followed_user.latest_post.pk %}" class="following-latest">
+                      Latest: {{ followed_user.latest_post.title }}
+                    </a>
+                    {% else %}
+                    <span class="following-empty">No posts yet</span>
+                    {% endif %}
+                  </div>
+                  <form
+                    method="post"
+                    action="{% url 'toggle_follow' followed_user.username %}"
+                    class="inline-form"
+                  >
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{% url 'home' %}#communities" />
+                    <button type="submit" class="button button-outline button-small">
+                      Unfollow
+                    </button>
+                  </form>
+                </div>
+                {% empty %}
+                <p class="following-empty">You aren't following anyone yet.</p>
+                {% endfor %}
+              {% else %}
+                <p class="following-empty">
+                  <a href="{% url 'login' %}" class="text-link">Log in</a> to follow members.
+                </p>
+              {% endif %}
+            </aside>
           </div>
         </div>
       </section>
